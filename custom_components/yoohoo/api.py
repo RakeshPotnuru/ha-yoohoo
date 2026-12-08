@@ -33,7 +33,7 @@ class LinkGone(YoohooError):
 def build_payload(
     title: str,
     message: str | None = None,
-    level: str = "roundup",
+    level: str = "quiet",
     group: str | None = None,
     url: str | None = None,
 ) -> dict[str, Any]:
@@ -41,7 +41,7 @@ def build_payload(
     payload: dict[str, Any] = {
         "id": uuid.uuid4().hex,
         "title": title[:120],
-        "status": LEVELS.get(level, LEVELS["roundup"]),
+        "status": LEVELS.get(level, LEVELS["quiet"]),
     }
     if message:
         payload["message"] = message[:600]

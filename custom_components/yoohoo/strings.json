@@ -24,7 +24,7 @@
   "services": {
     "send_alert": {
       "name": "Send alert",
-      "description": "Sends an alert to Yoohoo. The level decides whether it reaches you now or waits for your roundup.",
+      "description": "Sends an alert to Yoohoo. The level decides whether it buzzes your phone now or shows in your Feed without a buzz.",
       "fields": {
         "config_entry_id": {
           "name": "Yoohoo source",
@@ -56,7 +56,7 @@
   "selector": {
     "level": {
       "options": {
-        "roundup": "For the roundup",
+        "quiet": "Quiet",
         "needs_me": "Needs me",
         "wrong": "Something is wrong",
         "all_good": "All good"

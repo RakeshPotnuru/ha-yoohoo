@@ -1,4 +1,4 @@
-"""Send Home Assistant alerts to Yoohoo: the ones that matter now, the rest at the evening roundup."""
+"""Send Home Assistant alerts to Yoohoo: the ones that matter buzz now, the rest show in the Feed without a buzz."""
 
 from __future__ import annotations
 

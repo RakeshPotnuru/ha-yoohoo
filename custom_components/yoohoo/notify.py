@@ -1,4 +1,4 @@
-"""A Yoohoo notify entity, for anything that sends with notify.send_message. Its alerts wait for the roundup."""
+"""A Yoohoo notify entity, for anything that sends with notify.send_message. Its alerts are quiet: they show in the Feed without a buzz."""
 
 from __future__ import annotations
 
@@ -22,7 +22,7 @@ async def async_setup_entry(
 
 
 class YoohooNotifyEntity(NotifyEntity):
-    """Sends a message to Yoohoo for the evening roundup."""
+    """Sends a quiet message to Yoohoo."""
 
     _attr_has_entity_name = True
     _attr_name = None

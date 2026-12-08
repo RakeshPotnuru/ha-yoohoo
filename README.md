@@ -1,8 +1,8 @@
 # Yoohoo for Home Assistant
 
-Send your Home Assistant alerts to [Yoohoo](https://yoohoo.buzz). Each automation picks a level. The alerts that matter reach your phone right away, and the rest wait for one roundup at 6 pm.
+Send your Home Assistant alerts to [Yoohoo](https://yoohoo.buzz). Each automation picks a level. The alerts that matter buzz your phone right away. The rest show in your Yoohoo Feed without a buzz.
 
-A door left open buzzes you now. The washer finishing, a low battery or the bins going out tomorrow can wait until evening.
+A door left open buzzes you now. The washer finishing, a low battery or the bins going out tomorrow show up quietly.
 
 ## Install
 
@@ -21,20 +21,22 @@ Use the action **Yoohoo: Send alert** in an automation or script.
 action: yoohoo.send_alert
 data:
   title: Washer is done
-  level: roundup
+  level: quiet
   group: washer
 ```
 
 | Level | What happens |
 | --- | --- |
-| `roundup` (For the roundup) | Waits for the 6 pm roundup. The default. |
+| `quiet` (Quiet) | Shows in your Feed without a buzz. The default. |
 | `needs_me` (Needs me) | Reaches you right away. |
 | `wrong` (Something is wrong) | Reaches you right away. |
 | `all_good` (All good) | Stays quiet, and settles earlier problems in the same `group`. |
 
+Automations that still use `roundup`, the old name for `quiet`, keep working.
+
 Other fields: `message` for detail under the title, `group` to keep related alerts together, `url` for a page to open from the alert, and `config_entry_id` if you've set up more than one Yoohoo source.
 
-The integration also adds a **Yoohoo** notify entity, so `notify.send_message` works too. Those alerts wait for the roundup.
+The integration also adds a **Yoohoo** notify entity, so `notify.send_message` works too. Those alerts are quiet.
 
 If Home Assistant can't reach Yoohoo, the integration skips that alert and writes a warning to the log, so your automation keeps running. If the link stops working, Repairs tells you.
 

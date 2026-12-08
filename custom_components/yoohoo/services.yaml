@@ -14,12 +14,12 @@ send_alert:
         text:
           multiline: true
     level:
-      default: roundup
+      default: quiet
       selector:
         select:
           translation_key: level
           options:
-            - roundup
+            - quiet
             - needs_me
             - wrong
             - all_good
